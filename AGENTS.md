@@ -9,7 +9,7 @@ This repository is a Python/Poetry workspace for casino and betting-strategy sim
 | `playground.py` | Consecutive-loss probability simulation using NumPy and pandas. |
 | `playground-toss-coin*.py` | Coin-toss strategy simulations and probability experiments. |
 | `playground-multiple-strategy*.py` | Multiple-strategy simulation variants. |
-| `playground-tracker.py` | Tracker-oriented simulation helper script. |
+| `playground-tracker.py` | PyQt5 window with one button that saves a full-screen screenshot as `screenshot_<timestamp>.png`. |
 | `consecutive_losses_simulations.csv` | Small checked-in sample/output data. |
 | `pyproject.toml` / `poetry.lock` | Poetry dependency and lock files. |
 | `setup_env.sh` | Exports the PyQt5 Qt plugin and library paths of the active pyenv Python 3.9 and sets `QT_QPA_PLATFORM=wayland`, for `playground-tracker.py`. It does not create a virtual environment. |
