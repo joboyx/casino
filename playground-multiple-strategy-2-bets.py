@@ -21,7 +21,7 @@ assert np.isclose(sum(probabilities_two_colors.values()), 1.0), "Probabilities d
 
 # Payouts based on the game rules
 payouts = {
-    '0 wins': -(0.5 * 1) + -(0.5 * 1),
+    '0 wins': (0.5 * 0) + (0.5 * 0),
     '1 win': (0.5 * 2) + (0.5 * 0),
     '2 wins': (0.5 * 3) + (0.5 * 0),
     '3 wins': (0.5 * 4) + (0.5 * 0),
