@@ -118,3 +118,7 @@ Edit the constants in the script. Strategy scripts set `initial_bet`, `initial_c
 - Dependencies are managed in `pyproject.toml` and pinned in `poetry.lock`.
 - No automated test suite is configured yet; validate changes by running the affected script.
 - These scripts are for study. They do not place real bets.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
