@@ -33,10 +33,11 @@
 
 ## Games
 
-| Game            | Win chance per game                                              | Scripts                            |
-| --------------- | ---------------------------------------------------------------- | ---------------------------------- |
-| Coin toss       | 1 in 2                                                           | `playground-toss-coin*.py`         |
-| Three-dice game | At least one of 3 dice shows your color: 1 − (5/6)³ ≈ 0.42       | `playground.py`, `playground-multiple-strategy*.py` |
+| Game                        | Win chance per game                                                         | Scripts                                                                                |
+| --------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Coin toss                   | 1 in 2                                                                      | `playground-toss-coin*.py`                                                             |
+| Three-dice game, one color  | At least one of 3 dice shows your color: 1 − (5/6)³ ≈ 0.42                  | `playground.py`, `playground-multiple-strategy.py`                                     |
+| Three-dice game, two colors | ≈ 0.70 with dice rolls (1 − (4/6)³); ≈ 0.82 from the normalized odds table | `playground-multiple-strategy-2-bets-2.py`, `playground-multiple-strategy-2-bets.py` |
 
 ## Strategies
 
@@ -63,7 +64,7 @@
 | `playground-multiple-strategy-2-bets.py`   | Three-dice strategies that bet two colors, from a table of outcome odds.     |
 | `playground-multiple-strategy-2-bets-2.py` | Three-dice strategies that bet two colors, with simulated dice rolls.        |
 | `playground-tracker.py`                    | Small PyQt5 window with a button that saves a full-screen screenshot as PNG. |
-| `consecutive_losses_simulations.csv`       | Sample output: streak counts for lengths 1 to 15.                            |
+| `consecutive_losses_simulations.csv`       | Example streak counts for lengths 1 to 15. No current script writes it, and its numbers come from other settings. |
 
 ## Setup
 
@@ -79,7 +80,7 @@ poetry install
 source setup_env.sh
 ```
 
-For screenshot or GUI automation dependencies (Ubuntu: installs Xvfb as a systemd service):
+For a virtual display on a headless Ubuntu machine, `setup_xvfb.sh` installs Xvfb with `apt`, runs it as a systemd service on display `:99` (needs `sudo`), and adds `export DISPLAY=:99` to `~/.zshrc`:
 
 ```bash
 ./setup_xvfb.sh
@@ -105,7 +106,7 @@ No. In `playground-toss-coin.py`, most Martingale runs end with a profit, but on
 
 ### How likely is a losing streak of 10 in a row?
 
-Run `playground-toss-coin-probability.py` for a coin toss or `playground.py` for the three-dice game. The first table counts, per run, the games that end a run of at least N losses; the second table divides that count by the number of games. Read column `10`.
+Run `playground-toss-coin-probability.py` for a coin toss or `playground.py` for the three-dice game. One table counts, per run, the games that end a run of at least N losses. A later table divides those counts by the number of games: the second table in `playground.py`, the third in `playground-toss-coin-probability.py`. Read column `10` of that table.
 
 ### How do I change the bet size, bankroll or number of games?
 
