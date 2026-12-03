@@ -12,8 +12,8 @@ This repository is a Python/Poetry workspace for casino and betting-strategy sim
 | `playground-tracker.py` | Tracker-oriented simulation helper script. |
 | `consecutive_losses_simulations.csv` | Small checked-in sample/output data. |
 | `pyproject.toml` / `poetry.lock` | Poetry dependency and lock files. |
-| `setup_env.sh` | Local environment setup helper. |
-| `setup_xvfb.sh` | Xvfb setup helper for screenshot/GUI automation needs. |
+| `setup_env.sh` | Exports the PyQt5 Qt plugin and library paths of the active pyenv Python 3.9 and sets `QT_QPA_PLATFORM=wayland`, for `playground-tracker.py`. It does not create a virtual environment. |
+| `setup_xvfb.sh` | Installs Xvfb with `apt`, runs it as a systemd service on display `:99` (needs `sudo`), and adds `export DISPLAY=:99` to `~/.zshrc`. |
 
 There is no package module layout yet; scripts are currently run directly from the repository root.
 
@@ -23,12 +23,12 @@ Run commands from the repository root.
 
 | Command | Purpose |
 |---------|---------|
-| `poetry install` | Install Python dependencies from `poetry.lock`. |
+| `poetry install` | Install Python dependencies from `poetry.lock` into the Poetry-managed virtual environment. |
 | `poetry run python playground.py` | Run the baseline consecutive-loss simulation. |
 | `poetry run python playground-toss-coin.py` | Run the main coin-toss strategy comparison. |
 | `poetry run python playground-multiple-strategy.py` | Run the main multiple-strategy simulation. |
-| `./setup_env.sh` | Create/use the local virtual environment helper flow. |
-| `./setup_xvfb.sh` | Prepare Xvfb for scripts that need display/screenshot support. |
+| `source setup_env.sh` | Set the Qt paths for `playground-tracker.py` in the current shell (pyenv Python 3.9, Wayland). |
+| `./setup_xvfb.sh` | Set up a virtual display (`:99`) on a headless Ubuntu machine for screenshot scripts. |
 
 No formal test, lint, or format command is currently configured.
 
@@ -49,4 +49,3 @@ No formal test, lint, or format command is currently configured.
 
 - Existing commits use conventional commit subjects such as `feat: add betting simulation playgrounds`.
 - Keep generated local environment folders ignored; `venv` is already ignored.
-- `AGENTS.md` is intentionally ignored in this repo per local workspace preference.
