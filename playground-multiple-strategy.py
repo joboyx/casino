@@ -15,7 +15,7 @@ assert sum(probabilities.values()) == 1.0, "Probabilities do not sum to 1"
 
 # Payouts based on the game rules
 payouts = {
-    '0 wins': -1,  # lose the bet
+    '0 wins': 0,  # lose the bet
     '1 wins': 2,   # 2x the bet
     '2 wins': 3,  # 3x the bet
     '3 wins': 4   # 4x the bet
